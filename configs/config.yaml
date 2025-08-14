@@ -1,0 +1,49 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgres"
+  dbname: "multiagent"
+  sslmode: "disable"
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+  ttl: 3600 # 1 hour for conversation context
+
+qdrant:
+  host: "localhost"
+  port: 6333
+  collection: "documents"
+
+ollama:
+  host: "localhost"
+  port: 11434
+  models:
+    orchestrator: "llama3:8b"
+    rag: "mistral:7b"
+
+openai:
+  api_key: "" # Fallback for low confidence cases
+  model: "gpt-4"
+  temperature: 0.7
+
+gemini:
+  api_key: "" # Google Gemini API key
+  model: "gemini-1.5-flash"
+  temperature: 0.7
+  max_tokens: 1024
+
+whatsapp:
+  webhook_url: "/webhook/whatsapp"
+  verify_token: "your_verify_token"
+  access_token: "your_access_token"
+
+logging:
+  level: "info"
+  format: "json"

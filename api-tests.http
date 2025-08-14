@@ -1,0 +1,469 @@
+# Multi-Agent AI System - API Tests
+# Use this file with REST Client extension in VS Code
+# or any HTTP client that supports .http files
+#
+# Environment Configuration:
+# - Uses http-client.env.json for environment variables
+# - Switch environments in VS Code with Ctrl+Shift+P > "Rest Client: Switch Environment"
+
+@baseUrl = http://localhost:8080
+@apiUrl = {{baseUrl}}/api/v1
+@testUserId = rest_client_user
+@channel = rest_client
+
+### Health Check
+GET {{apiUrl}}/health
+
+### System Status
+GET {{apiUrl}}/status
+
+###
+
+# ===============================================
+# MESSAGE TESTS - Sales Queries
+# ===============================================
+
+### Sales Query - Current Month
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "{{testUserId}}_1",
+  "message": "Quantas vendas foram feitas este mês?",
+  "channel": "{{channel}}"
+}
+
+### Sales Query - Last Month
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_1", 
+  "message": "Quantas vendas foram feitas no mês passado?",
+  "channel": "rest_client"
+}
+
+### Sales Query - Specific Salesperson
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_1",
+  "message": "oi tudo bem?",
+  "channel": "rest_client"
+}
+
+### Sales Query - Quarter
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_1",
+  "message": "Qual foi o faturamento do trimestre?",
+  "channel": "rest_client"
+}
+
+### Sales Query - Year
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_1",
+  "message": "Total de vendas do ano",
+  "channel": "rest_client"
+}
+
+###
+
+# ===============================================
+# MESSAGE TESTS - Leads Queries
+# ===============================================
+
+### Leads Query - Current Week
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_2",
+  "message": "Quantos leads temos esta semana?",
+  "channel": "rest_client"
+}
+
+### Leads Query - Current Month
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_2",
+  "message": "Quantos leads novos este mês?",
+  "channel": "rest_client"
+}
+
+### Leads Query - By Status
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_2",
+  "message": "Quantos leads qualificados temos?",
+  "channel": "rest_client"
+}
+
+### Leads Query - By Source
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_2",
+  "message": "Leads que vieram do WhatsApp esta semana",
+  "channel": "rest_client"
+}
+
+### Leads Query - Conversion Rate
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_2",
+  "message": "Qual nossa taxa de conversão de leads?",
+  "channel": "rest_client"
+}
+
+###
+
+# ===============================================
+# MESSAGE TESTS - Reports
+# ===============================================
+
+### Report - Sales Report
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_3",
+  "message": "Gerar relatório de vendas do mês",
+  "channel": "rest_client"
+}
+
+### Report - Leads Report
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_3",
+  "message": "Preciso de um relatório de leads da semana",
+  "channel": "rest_client"
+}
+
+### Report - Performance Report
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_3",
+  "message": "Relatório de performance dos vendedores",
+  "channel": "rest_client"
+}
+
+### Report - Excel Export
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_3",
+  "message": "Exportar relatório de vendas em Excel",
+  "channel": "rest_client"
+}
+
+###
+
+# ===============================================
+# MESSAGE TESTS - Greetings & Other
+# ===============================================
+
+### Greeting - Hello
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_4",
+  "message": "Olá!",
+  "channel": "rest_client"
+}
+
+### Greeting - Good Morning
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_4",
+  "message": "Bom dia! Como você pode me ajudar?",
+  "channel": "rest_client"
+}
+
+### Out of Scope Question
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_4",
+  "message": "Como está o clima hoje?",
+  "channel": "rest_client"
+}
+
+### Mixed Content
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_4",
+  "message": "Oi! Queria saber sobre as vendas, mas também como fazer café",
+  "channel": "rest_client"
+}
+
+###
+
+# ===============================================
+# MESSAGE TESTS - Complex Queries
+# ===============================================
+
+### Complex - Specific Period and Person
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_5",
+  "message": "Quantas vendas a Solange fez no último trimestre e qual foi o valor total?",
+  "channel": "rest_client"
+}
+
+### Complex - Comparative Analysis
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_5",
+  "message": "Compare o desempenho de vendas deste mês com o mês passado",
+  "channel": "rest_client"
+}
+
+### Complex - Product Analysis
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_5",
+  "message": "Quais produtos mais vendidos e quantos leads temos para cada um?",
+  "channel": "rest_client"
+}
+
+### Complex - Pipeline Analysis
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "test_user_5",
+  "message": "Mostre o funil de leads: quantos novos, em contato, qualificados e fechados",
+  "channel": "rest_client"
+}
+
+###
+
+# ===============================================
+# CONVERSATION CONTEXT TESTS
+# ===============================================
+
+### Context Test 1 - First Message
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "context_test_user",
+  "message": "Olá, preciso saber sobre vendas",
+  "channel": "rest_client"
+}
+
+### Context Test 2 - Follow-up (same user)
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "context_test_user",
+  "message": "E do mês passado?",
+  "channel": "rest_client"
+}
+
+### Context Test 3 - Another follow-up
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "context_test_user",
+  "message": "Quem foi o melhor vendedor?",
+  "channel": "rest_client"
+}
+
+###
+
+# ===============================================
+# ERROR TESTS
+# ===============================================
+
+### Invalid JSON
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "error_test",
+  "message": "Test message",
+  "invalid_field"
+
+### Missing Required Fields
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "message": "Test without user_id"
+}
+
+### Empty Message
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "error_test",
+  "message": "",
+  "channel": "rest_client"
+}
+
+###
+
+# ===============================================
+# WHATSAPP WEBHOOK TESTS
+# ===============================================
+
+### WhatsApp Webhook Verification (GET)
+GET {{baseUrl}}/webhook/whatsapp?hub.verify_token=test_token&hub.challenge=test_challenge&hub.mode=subscribe
+
+### WhatsApp Webhook Message (POST)
+POST {{baseUrl}}/webhook/whatsapp
+Content-Type: application/json
+
+{
+  "entry": [
+    {
+      "id": "entry_id",
+      "changes": [
+        {
+          "value": {
+            "messages": [
+              {
+                "id": "message_id",
+                "from": "5511999999999",
+                "text": {
+                  "body": "Quantas vendas este mês?"
+                },
+                "timestamp": "1234567890"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+
+###
+
+# ===============================================
+# PERFORMANCE TESTS
+# ===============================================
+
+### Rapid Fire Test 1
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "perf_test_1",
+  "message": "Vendas",
+  "channel": "performance_test"
+}
+
+### Rapid Fire Test 2
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "perf_test_2", 
+  "message": "Leads",
+  "channel": "performance_test"
+}
+
+### Rapid Fire Test 3
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "perf_test_3",
+  "message": "Relatórios",
+  "channel": "performance_test"
+}
+
+###
+
+# ===============================================
+# LLM FALLBACK TESTS
+# ===============================================
+
+### Test LLM Classification - Clear Intent
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "llm_test_1",
+  "message": "Preciso saber o total de vendas realizadas pelos funcionários do departamento de vendas no período de janeiro a março de 2025",
+  "channel": "llm_test"
+}
+
+### Test LLM Classification - Ambiguous Intent
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "llm_test_2",
+  "message": "Como anda nossa performance?",
+  "channel": "llm_test"
+}
+
+### Test LLM Classification - Mixed Intent
+POST {{apiUrl}}/message
+Content-Type: application/json
+
+{
+  "user_id": "llm_test_3",
+  "message": "Bom dia! Gostaria de um relatório das vendas e também saber sobre os leads novos",
+  "channel": "llm_test"
+}
+
+###
+
+# ===============================================
+# NOTES FOR TESTING
+# ===============================================
+
+# To use this file:
+# 1. Install REST Client extension in VS Code
+# 2. Start the API server (make run)
+# 3. Click "Send Request" above each test
+# 4. Check responses and system logs
+#
+# Expected responses:
+# - Health: {"status":"healthy","timestamp":"...","service":"multi-agent-api"}
+# - Status: Shows all system components status
+# - Messages: {"message":"...","intent":"...","data":{...}}
+#
+# Monitor logs to see which LLM was used:
+# - "Intent classified using Ollama"
+# - "Intent classified using Gemini" 
+# - "Intent classified using OpenAI"
+# - "All LLM providers failed, using keyword-based classification"

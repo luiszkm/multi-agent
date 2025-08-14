@@ -1,0 +1,59 @@
+version: '3.8'
+
+# Development environment with hot reload
+services:
+  # Only infrastructure services for development
+  postgres:
+    image: postgres:15-alpine
+    container_name: multiagent-postgres-dev
+    environment:
+      POSTGRES_DB: multiagent
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+      - ../migrations:/docker-entrypoint-initdb.d
+
+  redis:
+    image: redis:7-alpine
+    container_name: multiagent-redis-dev
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_dev_data:/data
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: multiagent-qdrant-dev
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_dev_data:/qdrant/storage
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: multiagent-ollama-dev
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_dev_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:
+  qdrant_dev_data:
+  ollama_dev_data:
+
+networks:
+  default:
+    name: multiagent-dev-network
